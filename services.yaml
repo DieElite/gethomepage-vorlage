@@ -1,0 +1,197 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/services/
+
+- Internet:        
+    - Fritzbox:
+        href: {{HOMEPAGE_VAR_FRITZBOX_URL}}
+        icon: fritzbox.png
+        widget:
+            type: fritzbox
+            fields: [ "down", "up","uptime", "externalIPAddress"]
+            url: {{HOMEPAGE_VAR_FRITZBOX_URL}}
+    - AdGuard Server:
+        href: {{HOMEPAGE_VAR_ADGUARD_LINK}}
+        icon: adguard-home.png
+        ping: {{HOMEPAGE_VAR_ADGUARD_IP}}
+        widget:
+            type: adguard
+            fields: [ "queries", "blocked","filtered", "latency"]
+            url: {{HOMEPAGE_VAR_ADGUARD_LINK}}
+            username: {{HOMEPAGE_VAR_ADGUARD_USER}}
+            password: {{HOMEPAGE_VAR_ADGUARD_PASSWORD}}
+
+- Proxmox Systeme:
+    - Hostsystem:
+        href: {{HOMEPAGE_VAR_PROXMOX_URL}}
+        icon: proxmox.png
+        ping: {{HOMEPAGE_VAR_PROXMOX_URL}}
+        widget:
+            type: proxmox
+            url: {{HOMEPAGE_VAR_PROXMOX_URL}}
+            username: {{HOMEPAGE_VAR_PROXMOX_USER}}
+            password: {{HOMEPAGE_VAR_PROXMOX_PASSWORD}}
+    - AMP Host:
+        icon: amp.png
+        href: {{HOMEPAGE_VAR_AMP_URL}}
+        desciption: AMP Host
+        siteMonitor: {{HOMEPAGE_VAR_AMP_URL}}
+        proxmoxNode: vm
+        proxmoxVMID: {{HOMEPAGE_VAR_PROXMOX_VM_ID_1}}
+        proxmoxType: lxc
+        showStats: true
+    - Docker:
+        icon: docker.png
+        desciption: Docker Hostsystem
+        ping: {{HOMEPAGE_VAR_VM_DOCKER_IP}}
+        proxmoxNode: vm
+        proxmoxVMID: {{HOMEPAGE_VAR_PROXMOX_VM_ID_4}}
+        proxmoxType: qemu
+        showStats: true
+    - Windows:
+        icon: microsoft-windows.png
+        desciption: LS 26 Server
+        ping: {{HOMEPAGE_VAR_VM_WINDOWS_IP}}
+        proxmoxNode: vm
+        proxmoxVMID: {{HOMEPAGE_VAR_PROXMOX_VM_ID_2}}
+        proxmoxType: qemu
+        showStats: true
+    - AdGuard:
+        icon: adguard-home.png
+        desciption: AdGuard Server
+        ping: {{HOMEPAGE_VAR_ADGUARD_IP}}
+        proxmoxNode: vm
+        proxmoxVMID: {{HOMEPAGE_VAR_PROXMOX_VM_ID_3}}
+        proxmoxType: lxc
+        showStats: true
+
+- Home Services:
+    - PDF Archiv:
+        href: {{HOMEPAGE_VAR_PDF_URL}}
+        ping: {{HOMEPAGE_VAR_PDF_URL}}
+        icon: paperless-ngx.png
+        widget:
+            type: paperlessngx
+            url: {{HOMEPAGE_VAR_PDF_URL}}
+            key: {{HOMEPAGE_VAR_PDF_KEY}}
+    
+    - Unraid Home Server:
+        href: {{HOMEPAGE_VAR_UNRAID_URL}}
+        ping: {{HOMEPAGE_VAR_UNRAID_URL}}
+        icon: unraid.png
+        widget:
+            type: unraid
+            fields: [ "cpu", "memoryPercent","arrayFree", "arrayUsedSpace"]
+            url: {{HOMEPAGE_VAR_UNRAID_URL}}
+            key: {{HOMEPAGE_VAR_UNRAID_KEY}}
+
+    - Proxy Server:
+        href: {{HOMEPAGE_VAR_PROXY_URL}}
+        ping: {{HOMEPAGE_VAR_PROXY_URL}}
+        icon: nginx-proxy-manager.png
+        widget:
+            type: npm
+            url: {{HOMEPAGE_VAR_PROXY_URL}}
+            username: {{HOMEPAGE_VAR_PROXY_USER}}
+            password: {{HOMEPAGE_VAR_PROXY_PASSWORD}}
+
+    - Emby:
+        href: {{HOMEPAGE_VAR_EMBY_URL}}
+        icon: emby.png
+        ping: {{HOMEPAGE_VAR_EMBY_URL}}
+        widget:
+            type: emby
+            url: {{HOMEPAGE_VAR_EMBY_HTTP_URL}}
+            key: {{HOMEPAGE_VAR_EMBY_KEY}}
+            enableBlocks: true
+            enableNowPlaying: true
+            enableUser: true
+            enableMediaControl: false
+            showEpisodeNumber: true
+            expandOneStreamToTwoRows: false
+            
+    - Nextcloud:
+        href: {{HOMEPAGE_VAR_NEXTCLOUD_URL}}
+        icon: nextcloud.png
+        ping: {{HOMEPAGE_VAR_NEXTCLOUD_URL}}
+        widget:
+            type: nextcloud
+            url: {{HOMEPAGE_VAR_NEXTCLOUD_URL}}
+            fields: [ "memoryusage", "numfiles","numshares", "freespace"]
+            username: {{HOMEPAGE_VAR_NEXTCLOUD_USER}}
+            password: {{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}
+      
+- Docker Container:
+    - Emby:
+        href: {{HOMEPAGE_VAR_EMBY_URL}}
+        icon: emby.png
+        container: EmbyServer
+        ping: {{HOMEPAGE_VAR_EMBY_URL}}
+    - IT-Tools:
+        href: {{HOMEPAGE_VAR_IT_TOOLS_URL}}
+        icon: it-tools.png
+        container: IT-Tools
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+    - Homepage:
+        href: {{HOMEPAGE_VAR_HOMPAGE_URL}}
+        icon: homepage.png
+        container: homepage
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+    - PDF Archiv:
+        href: {{HOMEPAGE_VAR_PDF_ARCHIV_URL}}
+        icon: paperless-ngx.png
+        container: paperless-ngx
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+    - Proxy Server:
+        href: {{HOMEPAGE_VAR_PROXY_SERVER_URL}}
+        icon: nginx-proxy-manager.png
+        container: Nginx-Proxy-Manager-Official
+        ping: {{HOMEPAGE_VAR_PROXY_URL}}
+    - Youtube DL:
+        href: {{HOMEPAGE_VAR_YOUTUBE_SERVER_URL}}
+        icon: youtube.png
+        container: youtube-dl-material
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+    - Opencloud:
+        href: {{HOMEPAGE_VAR_OPENCLOUD_URL}}
+        icon: open-cloud.png
+        container: opencloud
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+    - vaultwarden:
+        href: {{HOMEPAGE_VAR_VAULTWARDEN_URL}}
+        icon: vaultwarden.png
+        container: vaultwarden
+        ping: {{HOMEPAGE_VAR_LOCAL_PING}}
+
+- Gameserver: 
+    - Satisfactory:
+        icon: satisfactory.png
+        widget:
+            type: gamedig
+            serverType: satisfactory
+            url: {{HOMEPAGE_VAR_SATISFACTORY_IP}}
+            fields: [ "status", "currentPlayers","map", "ping"]
+
+    - Teamspeak 3 Serever:
+        icon: teamspeak.png
+        widget:
+            type: gamedig
+            serverType: teamspeak3
+            url: {{HOMEPAGE_VAR_TEAMSPEAK_IP}}
+            fields: [ "status", "name","currentPlayers", "ping"]            
+
+    - Ragnarok ARK Server:
+        icon: {{HOMEPAGE_VAR_ARK_RAGNAROK_ICON}}
+        widget:
+            type: gamedig
+            serverType: asa
+            url: {{HOMEPAGE_VAR_ARK_RAGNAROK_IP}}
+            fields: [ "status", "map","currentPlayers", "ping"]            
+
+    - Asteros Ark Server:
+        icon: {{HOMEPAGE_VAR_ARK_ASTEROS_ICON}}
+        widget:
+            type: gamedig
+            serverType: asa
+            url: {{HOMEPAGE_VAR_ARK_ASTEROS_IP}}
+            fields: [ "status", "map","currentPlayers", "ping"]                     

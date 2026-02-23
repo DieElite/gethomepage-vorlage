@@ -1,0 +1,9 @@
+---
+# pve:
+#   url: https://proxmox.host.or.ip:8006
+#   token: username@pam!Token ID
+#   secret: secret
+vm:
+    url: {{HOMEPAGE_VAR_PROXMOX_URL}}
+    token: {{HOMEPAGE_VAR_PROXMOX_USER}}
+    secret: {{HOMEPAGE_VAR_PROXMOX_PASSWORD}}

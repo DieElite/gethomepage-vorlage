@@ -1,0 +1,38 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/configs/settings/
+title: Service Hompage
+desciption: Überwachungs Hompage für das eazyh Netzwerk
+favicon: {{HOMEPAGE_VAR_FAV_ICON}}
+theme: dark
+color: gray
+language: de
+hideVersion: true
+background: 
+  image: {{HOMEPAGE_VAR_BACKGROUND}}
+  blur: sm # sm, "", md, xl... see https://tailwindcss.com/docs/backdrop-blur
+  saturate: 100 # 0, 50, 100... see https://tailwindcss.com/docs/backdrop-saturate
+  brightness: 50 # 0, 50, 75... see https://tailwindcss.com/docs/backdrop-brightness
+  opacity: 50 # 0-100
+
+layout:
+
+  Internet:
+    style: row
+    columns: 2
+
+  Docker Container:
+    style: row
+    columns: 8
+
+  Proxmox Systeme:
+    style: row
+    columns: 5
+
+  Home Services:
+    style: row
+    columns: 5
+  
+  Gameserver:
+    style: row
+    columns: 4
